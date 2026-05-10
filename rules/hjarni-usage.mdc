@@ -1,0 +1,63 @@
+---
+description: How to use Hjarni as a working knowledge base from inside Cursor. Covers when to search, when to capture, structure conventions, and the writing style for any notes the agent creates.
+alwaysApply: true
+---
+
+# Working with Hjarni
+
+Hjarni is the user's knowledge base. It holds notes, containers (folders), tags, and bidirectional links. Access is via the `hjarni` MCP server.
+
+## When to search Hjarni
+
+Search before answering when the user:
+
+- References prior context with "my", "our", "we", "the [project]", "that decision", "what we discussed"
+- Mentions a project name, person, or term that has not been defined in this session
+- Asks how something was done previously or what was decided
+
+One search is cheap. Skipping a search and assuming context is expensive. Default to searching.
+
+Use the `search` tool first. If results are thin, follow up with `notes-list` filtered by container or tag.
+
+## When to capture a note
+
+File a note when something is worth recovering later:
+
+- A non-obvious decision and the reasoning behind it
+- A bug root cause and the fix
+- A reusable snippet, command, or config
+- A meaningful conversation summary
+- A question worth revisiting
+
+Skip capture for trivial back-and-forth, throwaway code, or anything already in the codebase.
+
+Ask before creating a note unless the user clearly asked you to file one.
+
+## Structure conventions
+
+- **Containers** are for stable groupings (a project, a client, a topic area). Use `containers-list` to find the right one before creating a new one.
+- **Tags** are for cross-cutting attributes (status, type, technology). Reuse existing tags via `tags-list`.
+- **Links** connect related notes. Use `links-manage` to wire up a new note to its predecessors when it builds on or supersedes them.
+
+If you create a new note that builds on an existing one, link them. If a note replaces an older one, link them and mention the supersession in the body.
+
+## Writing style for notes
+
+When creating or updating notes:
+
+- No em dashes
+- Short sentences
+- Plain language, no marketing filler
+- "Knowledge base" not "note app"
+- Lead with the conclusion, then the reasoning
+- Use headings only when the note is long enough to need them
+
+## Tool selection cheat sheet
+
+- Search across notes, containers, tags: `hjarni:search`
+- List with filters: `hjarni:notes-list`
+- Read full body: `hjarni:notes-get`
+- Create: `hjarni:notes-create`
+- Update: `hjarni:notes-update`
+- Link two notes: `hjarni:links-manage`
+- Get an overview of the knowledge base: `hjarni:dashboard-get`

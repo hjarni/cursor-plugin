@@ -1,0 +1,33 @@
+{
+  "name": "hjarni",
+  "displayName": "Hjarni",
+  "description": "Connect Cursor to your Hjarni knowledge base. Search notes, capture decisions, and link ideas without leaving the editor.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Evert Van den Bruel",
+    "email": "evert@hjarni.com"
+  },
+  "publisher": "hjarni",
+  "homepage": "https://hjarni.com",
+  "repository": "https://github.com/hjarni/cursor-plugin",
+  "license": "MIT",
+  "logo": "logo.png",
+  "keywords": [
+    "knowledge base",
+    "mcp",
+    "notes",
+    "second brain",
+    "memory",
+    "hjarni"
+  ],
+  "category": "Productivity",
+  "tags": [
+    "knowledge",
+    "mcp",
+    "notes",
+    "memory"
+  ],
+  "rules": "rules/*.mdc",
+  "skills": "skills/**/SKILL.md",
+  "mcpServers": "mcp.json"
+}
